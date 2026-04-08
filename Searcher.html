@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I welcome you to THE LANDS</title>
+<link rel="icon" type="image/x-icon" href="icon.ico">
+
+
+<style>
+    body {
+        background-color: #000000;
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+
+        /* CENTRALIZA */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+
+        text-align: center;
+    }
+
+    input[type="text"] {
+        padding: 8px;
+        width: 240px;
+        background: #000000;
+        border: 1px solid #555;
+        color: #eee;
+        margin-right: 8px;
+    }
+
+</style>
+
+</head>
+<body>
+
+<form id="answerForm">
+    <input id="answerInput" type="text" autofocus>
+</form>
+
+<script>
+// ---- gerar SHA-256 ----
+async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    return hashHex;
+}
+
+document.getElementById("answerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("answerInput").value.toLowerCase().trim();
+    const hash = await sha256(input);
+
+    // DEBUG
+    console.log("input normalized:", input, "hash:", hash);
+
+    // --- redirecionamento ---
+    if (hash === "c569b60a3e3b5fa779672b0b8cb97a5588d7db09e5f2eaa8b8bcb6dbd3addef8") {
+        window.location.href = "TH.html";       
+    }
+    else if (hash === "94df486edd7595e40848535c4975c4066e76d9a4059ff58c8343c6a0f55d7f45") {
+    window.location.href = "TH.html";       
+    }
+    else if (hash === "61e880ca4c5178a4c46eebb1af03bdd5801c65e621cbf4ddd87528b8280af202") {
+        window.location.href = "SP.html";       
+    }
+    else if (hash === "e152d866bc85450b7c1cf059e6e53a66681f80db7e6c55da1453f493e1bf7dd6") {
+        window.location.href = "CO.html";       
+    }
+    else if (hash === "86342fded621b5c1906acb960bc326ee589ba7e3723ce7a0265d8136f1b82107") {
+        window.location.href = "TD.html";       
+    }
+    else if (hash === "7e729287917e0833fff78976c698df31faf7a32899c4c3257cabe224c417dec5") {
+        window.location.href = "TI.html";       
+    }
+    else if (hash === "3a94d58c5db0627c831b105ebef1bd2a4cb3e876c3346c75d36c01400a1eac3f") {
+        window.location.href = "PTH.html";      
+    }
+    else if (hash === "960896caafa8d92aec8fff485a285bffa79cd5c2c13e351e3a0776c995269e67") {
+        window.location.href = "TL.html";      
+    }
+    else if (hash === "7f6f787ea6b6a34c64e7ddf6f8e34f2320104cf1484b4dc17e5df95c7024e5c0") {
+        window.location.href = "DI.html";      
+    }
+
+});
+</script>
+
+</body>
+</html>
